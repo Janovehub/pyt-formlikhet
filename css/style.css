@@ -1,0 +1,506 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e74c3c 0%, #d35400 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 900px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    min-height: 600px;
+    position: relative;
+}
+
+/* Skjermer */
+.screen {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Startskjerm */
+h1 {
+    text-align: center;
+    font-size: 2.8rem;
+    background: linear-gradient(45deg, #e67e22 0%, #d35400 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(30deg); }
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+.start-info {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.start-info p {
+    color: white;
+    font-size: 1.1rem;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.start-info .penalty {
+    color: #f1c40f;
+    font-size: 1.3rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Knapper */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 15px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #e67e22 0%, #d35400 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+}
+
+.btn-secondary {
+    background: linear-gradient(45deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(231, 76, 60, 0.6);
+}
+
+/* Highscore */
+.highscore-section {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: linear-gradient(135deg, #fadbd8 0%, #f5b7b1 100%);
+    border-radius: 15px;
+}
+
+.highscore-section h3 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#best-time {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+/* Spillheader */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #fadbd8 0%, #f5b7b1 100%);
+    border-radius: 15px;
+}
+
+#question-counter {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+}
+
+#timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #c0392b;
+    font-family: 'Courier New', monospace;
+}
+
+/* Spørsmålscontainer */
+.question-container {
+    position: relative;
+    min-height: 400px;
+}
+
+.question-text {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #fadbd8 0%, #f5b7b1 100%);
+    border-radius: 15px;
+    animation: float 2s ease-in-out infinite, blink 4s ease-in-out infinite;
+}
+
+sup {
+    font-size: 0.6em;
+    vertical-align: super;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes blink {
+    0%, 90%, 100% { opacity: 1; }
+    95% { opacity: 0.3; }
+}
+
+/* Figurer (trekanter) */
+.figure-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 30px;
+    min-height: 200px;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.triangle-figure {
+    position: relative;
+    display: inline-block;
+}
+
+.triangle-label {
+    position: absolute;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.triangle-label.top {
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.triangle-label.bottom-left {
+    bottom: -10px;
+    left: -10px;
+}
+
+.triangle-label.bottom-right {
+    bottom: -10px;
+    right: -10px;
+}
+
+.triangle-label.right {
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Svaralternativer */
+.options-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.option-btn {
+    padding: 20px;
+    font-size: 1.4rem;
+    border: 3px solid transparent;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.option-btn:nth-child(1) { 
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    animation-delay: 0s;
+}
+.option-btn:nth-child(2) { 
+    background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+    color: white;
+    animation-delay: 0.5s;
+}
+.option-btn:nth-child(3) { 
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+    animation-delay: 1s;
+}
+.option-btn:nth-child(4) { 
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+    animation-delay: 1.5s;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.option-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.option-btn.correct {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%) !important;
+    animation: correct 0.5s ease;
+}
+
+.option-btn.wrong {
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%) !important;
+    animation: shake 0.5s ease;
+}
+
+@keyframes correct {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Tilbakemelding */
+.feedback {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    min-height: 30px;
+    animation: feedbackPop 0.3s ease;
+}
+
+@keyframes feedbackPop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.feedback.correct {
+    color: #27ae60;
+}
+
+.feedback.wrong {
+    color: #c0392b;
+}
+
+/* Resultatskjerm */
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+.result-stats {
+    background: linear-gradient(135deg, #fadbd8 0%, #f5b7b1 100%);
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    border-bottom: 2px solid rgba(255,255,255,0.3);
+}
+
+.stat:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.stat-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.stat-value.penalty {
+    color: #c0392b;
+}
+
+.stat-value.highlight {
+    color: #d35400;
+    font-size: 1.5rem;
+}
+
+/* Responsivt design */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+
+    .option-btn {
+        font-size: 1.2rem;
+        padding: 15px;
+    }
+
+    .figure-container {
+        min-height: 150px;
+    }
+
+    .triangle-label {
+        font-size: 1rem;
+    }
+}
+
+/* Bevegelsesanimasjon for spørsmål */
+.moving {
+    animation: moveAround 8s ease-in-out infinite !important;
+}
+
+@keyframes moveAround {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(10px, -5px) rotate(1deg); }
+    50% { transform: translate(-5px, 10px) rotate(-1deg); }
+    75% { transform: translate(-10px, -10px) rotate(0.5deg); }
+}
+
+/* Highscore-tabell */
+.highscore-table-container {
+    margin-top: 30px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.highscore-table-container h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.highscore-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 1rem;
+}
+
+.highscore-table th {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+    padding: 12px 8px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.highscore-table th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.highscore-table th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+.highscore-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.highscore-table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.highscore-table tr:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+.first-place {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%) !important;
+    font-weight: bold;
+}
+
+.second-place {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%) !important;
+    font-weight: bold;
+}
+
+.third-place {
+    background: linear-gradient(135deg, #cd7f32 0%, #daa520 100%) !important;
+    font-weight: bold;
+}
+
+/* Responsivt for tabell */
+@media (max-width: 600px) {
+    .highscore-table {
+        font-size: 0.85rem;
+    }
+    
+    .highscore-table th,
+    .highscore-table td {
+        padding: 8px 4px;
+    }
+}
